@@ -31,13 +31,13 @@ h1 { margin: 0; font-weight: 600; font-stretch: 112%; line-height: 1; letter-spa
 main { padding: 4rem 0 3rem; }
 
 /* Home is a single screen: the thesis terrain fills whatever the text leaves. */
-.home { display: flex; position: relative; overflow: hidden; flex-direction: column; height: 100vh; height: 100svh; min-height: 30rem; padding: 0; background: url(stars.svg) center top / cover no-repeat; }
+.home { display: flex; position: relative; overflow: hidden; flex-direction: column; height: 100vh; height: 100svh; min-height: 30rem; padding: 0; }
 .lead { margin: 1.5rem 0 0; font-size: clamp(1.15rem, 1.9vw, 1.5rem); line-height: 1.4; text-wrap: balance; }
 .edu { margin: .6rem 0 0; color: var(--muted); font-size: .9375rem; }
 .edu span { display: block; }
 .home h1 { margin-top: clamp(2.5rem, 13vh, 8rem); font-size: clamp(3rem, 9vw, 7.5rem); font-stretch: 118%; }
 /* The movie: the lower part of its picture (704 of its 900 rows) fills this box, and the sky above that goes on behind the
-   text. Its black lets the stars through, so it has no edge. */
+   text. Its black takes the color of the page, so it has no edge. */
 .terrain { container-type: size; position: relative; order: 1; flex: 1 1 0; min-height: 0; width: 100%; margin-top: 1rem; mix-blend-mode: screen; pointer-events: none; }
 /* That part is in the middle of the box, but in a low window no farther up than leaves the text clear */
 .terrain video { --w: max(100cqw, 227.3cqh); position: absolute; top: max(50cqh - .3426 * var(--w), -.2025 * var(--w)); left: 50%; width: var(--w); max-width: none; height: auto; aspect-ratio: 16 / 9; transform: translateX(-50%); }
