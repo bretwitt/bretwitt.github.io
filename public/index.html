@@ -18,7 +18,7 @@
 </head>
 <body>
   <main class="sky home">
-    <div class="terrain"><video poster="moon.jpg" width="1600" height="900" autoplay muted loop playsinline aria-label="The Moon, simulated with Chrono::Planet: the whole globe, flights over its craters, the Sun going around the south pole, drones leaving their carrier, a drone flying past, a lander lighting its engine to brake, firing its thrusters and touching down, and a rover driving, some with the tiles of the terrain's level of detail in color; then a drawing of a fairing opening and a satellite spinning up on a table, separating from its launch vehicle and stopping its spin with a yo-yo, with its body axes, its angular momentum and angular velocity, the body and space cones, and plots of its spin rate and transverse rates.">
+    <div class="terrain"><video poster="moon.jpg" width="1600" height="900" autoplay muted loop playsinline aria-label="The whole Moon, simulated with Chrono::Planet, with the tiles of its terrain's level of detail in color; a drawing of a fairing opening and a satellite spinning up on a table, separating from its launch vehicle and stopping its spin with a yo-yo, with its body axes, its angular momentum and angular velocity, the body and space cones, and plots of its spin rate and transverse rates; then, over the simulated Moon, drones leaving their carrier, a drone flying past, a lander lighting its engine to brake, firing its thrusters, coming in to its site and touching down, the Sun going around the south pole, and a rover driving.">
       <source src="moon-1280.mp4" type="video/mp4" media="(max-width: 1300px)">
       <source src="moon.mp4" type="video/mp4">
     </video></div>
@@ -35,7 +35,7 @@
       <p class="lead">GNC engineer with experience in spacecraft and robotics</p>
       <p class="edu"><span>M.S. Mechanical Engineering, UW-Madison</span> <span>B.S. Computer Science, University of Hawaiʻi at Mānoa</span></p>
     </div>
-    <button class="pause" type="button">Pause</button>
+    <div class="corner"><a href="simulations.html">About the simulations</a><button class="pause" type="button">Pause</button></div>
   </main>
   <script>
     const movie = document.querySelector('.terrain video'), button = document.querySelector('.pause');

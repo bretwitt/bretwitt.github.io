@@ -42,7 +42,9 @@ main { padding: 4rem 0 3rem; }
 /* That part is in the middle of the box, but in a low window no farther up than leaves the text clear */
 .terrain video { --w: max(100cqw, 227.3cqh); position: absolute; top: max(50cqh - .3426 * var(--w), -.2025 * var(--w)); left: 50%; width: var(--w); max-width: none; height: auto; aspect-ratio: 16 / 9; transform: translateX(-50%); }
 .home .wrap { position: relative; z-index: 1; }
-.pause { position: absolute; right: 1rem; bottom: 1rem; z-index: 2; padding: .4rem .8rem; border: 0; border-radius: 3px; color: var(--ink); background: rgb(11 12 14 / .7); font: inherit; font-size: .875rem; cursor: pointer; }
+.corner { display: flex; gap: .5rem; position: absolute; right: 1rem; bottom: 1rem; z-index: 2; }
+.corner > * { padding: .4rem .8rem; border: 0; border-radius: 3px; color: var(--ink); background: rgb(11 12 14 / .7); font: inherit; font-size: .875rem; line-height: 1.6; text-decoration: none; cursor: pointer; }
+.corner a:hover { text-decoration: underline; text-decoration-color: var(--foil); text-decoration-thickness: 2px; }
 .inner { padding-bottom: 1rem; }
 .inner h1 { margin-top: 3rem; font-size: clamp(2.25rem, 5vw, 3.75rem); }
 .journey p { max-width: 40rem; margin: 0 0 1.75rem; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.55; }
@@ -54,6 +56,7 @@ main { padding: 4rem 0 3rem; }
 .nb { white-space: nowrap; }
 .job .dates { line-height: 1.6875rem; }
 .job .org + p { margin-top: .6rem; }
+.job .more { margin-top: .6rem; }
 .shots { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.1rem; }
 .shots img { display: block; width: auto; height: 8rem; min-width: 0; border-radius: 3px; }
 .credits { margin: 4rem 0 0; color: var(--muted); font-size: .8125rem; }
@@ -64,3 +67,13 @@ main { padding: 4rem 0 3rem; }
   nav { gap: .5rem 1.25rem; }
   nav .out { margin-left: 0; }
 }
+
+.sim { max-width: 55rem; margin-bottom: 5rem; scroll-margin-top: 1rem; }
+.sim h2 { margin: 0 0 1.1rem; font-size: 1.5rem; font-weight: 600; line-height: 1.3; }
+.sim video { display: block; width: 100%; height: auto; border-radius: 3px; background: #000; }
+.sim p { max-width: 42rem; margin: 1.25rem 0 0; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem 2rem; margin-top: 2rem; }
+.figs figure { margin: 0; }
+.figs svg { display: block; width: 100%; height: auto; }
+.figs text { fill: var(--ink); font: 16px "Times New Roman", Times, serif; }
+.figs figcaption { margin-top: .5rem; color: var(--muted); font-size: .9375rem; }
