@@ -18,10 +18,10 @@
 </head>
 <body>
   <main class="sky home">
-    <video class="terrain" poster="moon.jpg" width="1600" height="704" autoplay muted loop playsinline aria-label="The Moon, simulated with Chrono::Planet: the whole globe, flights over its craters, the Sun going around the south pole, drones leaving their carrier, a lander braking and touching down, and a rover driving, some with the tiles of the terrain's level of detail in color.">
+    <div class="terrain"><video poster="moon.jpg" width="1600" height="900" autoplay muted loop playsinline aria-label="The Moon, simulated with Chrono::Planet: the whole globe, flights over its craters, the Sun going around the south pole, drones leaving their carrier, a lander braking and touching down, and a rover driving, some with the tiles of the terrain's level of detail in color.">
       <source src="moon-1280.mp4" type="video/mp4" media="(max-width: 1300px)">
       <source src="moon.mp4" type="video/mp4">
-    </video>
+    </video></div>
     <div class="wrap">
       <nav aria-label="Main">
         <a href="index.html" aria-current="page">Home</a>
@@ -38,7 +38,7 @@
     <button class="pause" type="button">Pause</button>
   </main>
   <script>
-    const movie = document.querySelector('.terrain'), button = document.querySelector('.pause');
+    const movie = document.querySelector('.terrain video'), button = document.querySelector('.pause');
     const label = () => { button.textContent = movie.paused ? 'Play' : 'Pause'; };
     button.onclick = () => movie.paused ? movie.play() : movie.pause();
     movie.onplay = movie.onpause = label;
