@@ -18,7 +18,10 @@
 </head>
 <body>
   <main class="sky home">
-    <img class="terrain" src="terrain.webp" width="1600" height="900" alt="Simulated cratered lunar terrain with scattered rocks, overlaid with a grid whose cells change color with distance.">
+    <video class="terrain" poster="moon.jpg" width="1600" height="704" autoplay muted loop playsinline aria-label="The Moon, simulated with Chrono::Planet: the whole globe, flights over its craters, drones leaving their carrier, a lander braking and a rover driving, some with the tiles of the terrain's level of detail in color.">
+      <source src="moon-1280.mp4" type="video/mp4" media="(max-width: 1300px)">
+      <source src="moon.mp4" type="video/mp4">
+    </video>
     <div class="wrap">
       <nav aria-label="Main">
         <a href="index.html" aria-current="page">Home</a>
@@ -32,6 +35,15 @@
       <p class="lead">GNC engineer with experience in spacecraft and robotics</p>
       <p class="edu"><span>M.S. Mechanical Engineering, UW-Madison</span> <span>B.S. Computer Science, University of Hawaiʻi at Mānoa</span></p>
     </div>
+    <button class="pause" type="button">Pause</button>
   </main>
+  <script>
+    const movie = document.querySelector('.terrain'), button = document.querySelector('.pause');
+    const label = () => { button.textContent = movie.paused ? 'Play' : 'Pause'; };
+    button.onclick = () => movie.paused ? movie.play() : movie.pause();
+    movie.onplay = movie.onpause = label;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { movie.removeAttribute('autoplay'); movie.pause(); }
+    label();
+  </script>
 </body>
 </html>
