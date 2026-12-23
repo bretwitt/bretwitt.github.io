@@ -30,7 +30,7 @@ h1 { margin: 0; font-weight: 600; font-stretch: 112%; line-height: 1; letter-spa
 
 main { padding: 4rem 0 3rem; }
 
-/* Home is a single screen: the thesis terrain fills whatever the text leaves. */
+/* Home opens on one full screen, where the terrain fills whatever the text leaves. The videos are below it. */
 .home { display: flex; position: relative; overflow: hidden; flex-direction: column; height: 100vh; height: 100svh; min-height: 30rem; padding: 0; }
 .lead { margin: 1.5rem 0 0; font-size: clamp(1.15rem, 1.9vw, 1.5rem); line-height: 1.4; text-wrap: balance; }
 .edu { margin: .6rem 0 0; color: var(--muted); font-size: .9375rem; }
@@ -40,9 +40,13 @@ main { padding: 4rem 0 3rem; }
    text. Its black takes the color of the page, so it has no edge. */
 .terrain { container-type: size; position: relative; order: 1; flex: 1 1 0; min-height: 0; width: 100%; margin-top: 1rem; mix-blend-mode: screen; pointer-events: none; }
 /* That part is in the middle of the box, but in a low window no farther up than leaves the text clear */
-.terrain video { --w: max(100cqw, 227.3cqh); position: absolute; top: max(50cqh - .3426 * var(--w), -.2025 * var(--w)); left: 50%; width: var(--w); max-width: none; height: auto; aspect-ratio: 16 / 9; transform: translateX(-50%); }
+.terrain video { --w: max(100cqw, 227.3cqh); position: absolute; top: max(50cqh - .3426 * var(--w), -.25 * var(--w)); left: 50%; width: var(--w); max-width: none; height: auto; aspect-ratio: 16 / 9; transform: translateX(-50%); }
 .home .wrap { position: relative; z-index: 1; }
 .pause { position: absolute; right: 1rem; bottom: 1rem; z-index: 2; padding: .4rem .8rem; border: 0; border-radius: 3px; color: var(--ink); background: rgb(11 12 14 / .7); font: inherit; font-size: .875rem; cursor: pointer; }
+.down { position: absolute; left: 50%; bottom: 1rem; z-index: 2; display: grid; justify-items: center; gap: .35rem; padding: .5rem 1rem; font-weight: 500; line-height: 1.2; text-decoration: none; filter: drop-shadow(0 0 3px #000) drop-shadow(0 0 8px #000); transform: translateX(-50%); }
+.down:hover { color: var(--foil); }
+@media (prefers-reduced-motion: no-preference) { .down svg { animation: nudge 2s ease-in-out infinite; } }
+@keyframes nudge { 50% { transform: translateY(5px); } }
 .inner { padding-bottom: 1rem; }
 .inner h1 { margin-top: 3rem; font-size: clamp(2.25rem, 5vw, 3.75rem); }
 .journey p { max-width: 40rem; margin: 0 0 1.75rem; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.55; }
@@ -75,3 +79,24 @@ main { padding: 4rem 0 3rem; }
 .figs svg { display: block; width: 100%; height: auto; }
 .figs text { fill: var(--ink); font: 16px "Times New Roman", Times, serif; }
 .figs figcaption { margin-top: .5rem; color: var(--muted); font-size: .9375rem; }
+
+/* Video thumbnails: two rows of two, then a row of three. On a phone, one wide and then pairs. */
+.thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+.thumbs a { position: relative; grid-column: span 2; overflow: hidden; border-radius: 3px; background: #000; }
+.thumbs a:nth-child(-n+4) { grid-column: span 3; }
+.thumbs img { display: block; width: 100%; height: auto; opacity: .8; transition: opacity .2s; }
+.thumbs a:hover img, .thumbs a:focus-visible img { opacity: 1; }
+.thumbs a::after { content: ""; position: absolute; left: 1rem; bottom: 1rem; width: 14px; height: 16px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); pointer-events: none; }
+.thumbs a:hover::after { background: var(--foil); }
+@media (max-width: 48rem) {
+  .thumbs { gap: .6rem; }
+  .thumbs a:nth-child(n) { grid-column: span 3; }
+  .thumbs a:first-child { grid-column: 1 / -1; }
+  .thumbs a::after { left: .6rem; bottom: .6rem; width: 11px; height: 12px; }
+}
+.player { width: min(100vw - 2rem, (100vh - 7rem) * 2.2727); max-width: none; max-height: none; padding: 0; border: 0; color: var(--ink); background: none; overflow: visible; }
+.player::backdrop { background: rgb(0 0 0 / .88); }
+.player video { display: block; width: 100%; height: auto; border-radius: 3px; background: #000; }
+.player button { position: absolute; right: 0; bottom: 100%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; color: inherit; background: none; cursor: pointer; }
+.player button:hover { color: var(--foil); }
+html:has(.player[open]) { overflow: hidden; }

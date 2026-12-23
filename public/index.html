@@ -17,12 +17,8 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="sky home">
-    <div class="terrain"><video poster="moon.jpg" width="1600" height="900" autoplay muted loop playsinline aria-label="The whole Moon, simulated with Chrono::Planet, with the tiles of its terrain's level of detail in color; a drawing of a fairing opening and a satellite spinning up on a table, separating from its launch vehicle and stopping its spin with a yo-yo, with its body axes, its angular momentum and angular velocity, the body and space cones, and plots of its precession, nutation and spin angles and of their rates; an orbit view of a satellite raising itself on low thrust from a transfer orbit to geostationary orbit, every turn drawn, in front of the stars; then, over the simulated Moon, drones leaving their carrier, a drone flying past, a lander lighting its engine to brake, firing its thrusters, coming in to its site while a particle swarm finds its position from the craters below, with small plots of the swarm and of the position error with its 95% covariance ellipse, and touching down, the Sun going around the south pole; a four-legged robot planning its own steps through rubble in a dark lava tube, with its lidar map as points, its candidate steps and the force on each foot, shown at four times real speed; and, in the simulated desert near the Mars Desert Research Station in Utah, an off-road vehicle steering itself between shrubs, its candidate paths fanned out ahead of it, with its trail and chosen path drawn as small sets of axes, its position uncertainty as an ellipse on the ground enlarged ten times, and a column showing its stereo cameras, depth map, shrub detections and a map of its candidate paths colored by cost.">
-      <source src="moon-small.mp4" type="video/mp4" media="(max-width: 1000px), (max-aspect-ratio: 4/3)">
-      <source src="moon-1280.mp4" type="video/mp4" media="(max-width: 1300px)">
-      <source src="moon.mp4" type="video/mp4">
-    </video></div>
+  <header class="sky home">
+    <div class="terrain"><video src="home.mp4" poster="home.jpg" width="1600" height="900" autoplay muted loop playsinline aria-label="Sunlight and shadow moving over the craters at the south pole of the Moon, simulated with Chrono::Planet"></video></div>
     <div class="wrap">
       <nav aria-label="Main">
         <a href="index.html" aria-current="page">Home</a>
@@ -36,8 +32,22 @@
       <p class="lead">GNC engineer with experience in spacecraft and field robotics</p>
       <p class="edu"><span>M.S. Mechanical Engineering, UW-Madison</span> <span>B.S. Computer Science, University of Hawaiʻi at Mānoa</span></p>
     </div>
+    <a class="down" href="#videos" aria-label="Scroll down to the videos">Scroll<svg viewBox="0 0 28 14" width="28" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2l11 10L25 2"/></svg></a>
     <button class="pause" type="button">Pause</button>
+  </header>
+  <main class="wrap thumbs" id="videos">
+    <a href="videos/legged.mp4"><img src="videos/legged.jpg" width="1600" height="704" loading="lazy" alt="A four-legged robot walks over rubble in a dark lava tube, with its lidar map as points, its candidate steps in teal, its chosen steps in orange, and the force on each foot as white arrows, shown at 4× speed"></a>
+    <a href="videos/utah.mp4"><img src="videos/utah.jpg" width="1600" height="704" loading="lazy" alt="An off-road vehicle drives between shrubs with its candidate paths fanned out ahead, its position uncertainty as an ellipse enlarged ten times, and a column with its camera images, depth map, shrub detections and path costs"></a>
+    <a href="videos/landing.mp4"><img src="videos/landing.jpg" width="1600" height="704" loading="lazy" alt="A lander lights its engine, fires its thrusters, comes in over craters with small plots of its position estimate, and touches down on the Moon"></a>
+    <a href="videos/drones.mp4"><img src="videos/drones.jpg" width="1600" height="704" loading="lazy" alt="Drones separate from their carrier above the Moon, and one flies past close to the ground"></a>
+    <a href="videos/despin.mp4"><img src="videos/despin.jpg" width="1600" height="704" loading="lazy" alt="A drawing of a satellite spinning up, separating and despinning, with plots of its 3-1-3 angles and their rates"></a>
+    <a href="videos/orbit.mp4"><img src="videos/orbit.jpg" width="1600" height="704" loading="lazy" alt="A satellite spirals out from a transfer orbit to geostationary orbit around the Earth, in front of the stars"></a>
+    <a href="videos/moon.mp4"><img src="videos/moon.jpg" width="1600" height="704" loading="lazy" alt="The whole Moon, changing to a view of the tiles that make up its terrain"></a>
   </main>
+  <dialog class="player" aria-label="Video">
+    <button type="button" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
+    <video width="1600" height="704" controls muted loop playsinline></video>
+  </dialog>
   <script>
     const movie = document.querySelector('.terrain video'), button = document.querySelector('.pause');
     const label = () => { button.textContent = movie.paused ? 'Play' : 'Pause'; };
@@ -45,6 +55,20 @@
     movie.onplay = movie.onpause = label;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { movie.removeAttribute('autoplay'); movie.pause(); }
     label();
+  </script>
+  <script>
+    // a thumbnail opens its video over the page; the X, Escape or a click beside the video closes it
+    const player = document.querySelector('.player'), clip = player.querySelector('video');
+    document.querySelectorAll('.thumbs a').forEach(a => a.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const img = a.querySelector('img');
+      clip.poster = img.src; clip.src = a.href; clip.setAttribute('aria-label', img.alt);
+      player.showModal();
+      clip.play().catch(() => {});
+    }));
+    player.onclick = e => { if (e.target !== clip) player.close(); };
+    player.onclose = () => { clip.pause(); clip.removeAttribute('src'); clip.load(); };
   </script>
   <script data-goatcounter="https://bw2.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <noscript><img src="https://bw2.goatcounter.com/count?p=/" alt="" width="1" height="1" style="position: absolute"></noscript>
