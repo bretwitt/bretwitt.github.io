@@ -89,16 +89,15 @@ main { padding: 4rem 0 3rem; }
 .figs figcaption { margin-top: .5rem; color: var(--muted); font-size: .9375rem; }
 
 /* Video thumbnails: two rows of two, then a row of three. On a phone, one wide and then pairs. */
-.thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
-.thumbs a { position: relative; grid-column: span 2; overflow: hidden; border-radius: 3px; background: #000; }
-.thumbs a:nth-child(-n+2) { grid-column: span 3; }
+.thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.thumbs a { position: relative; overflow: hidden; border-radius: 3px; background: #000; }
 .thumbs img { display: block; width: 100%; height: auto; opacity: .8; transition: opacity .2s; }
 .thumbs a:hover img, .thumbs a:focus-visible img { opacity: 1; }
 .thumbs a::after { content: ""; position: absolute; left: 1rem; bottom: 1rem; width: 14px; height: 16px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); pointer-events: none; }
 .thumbs a:hover::after { background: var(--foil); }
 @media (max-width: 48rem) {
-  .thumbs { gap: .6rem; }
-  .thumbs a:nth-child(n) { grid-column: span 3; }
+  .thumbs { grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+  .thumbs a:last-child:nth-child(odd) { grid-column: span 2; }
   .thumbs a::after { left: .6rem; bottom: .6rem; width: 11px; height: 12px; }
 }
 .player { width: min(100vw - 2rem, (100vh - 7rem) * 2.2727); max-width: none; max-height: none; padding: 0; border: 0; color: var(--ink); background: none; overflow: visible; }
